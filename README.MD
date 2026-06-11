@@ -1,0 +1,42 @@
+# Day 01 - Maven Project Setup
+
+## Objective
+
+Create a Maven-based Java project that prints system configuration information.
+
+## Technologies Used
+
+* Java 23
+* Maven
+* IntelliJ IDEA
+
+## Project Structure
+
+* pom.xml
+* src/main/java/org/example/Main.java
+
+## Steps Performed
+
+1. Installed JDK 23.
+2. Configured JAVA_HOME environment variable.
+3. Installed IntelliJ IDEA.
+4. Created a Maven project named SystemInfoApp.
+5. Verified Maven compilation.
+6. Created a console application to print:
+
+    * OS Name
+    * OS Version
+    * Java Version
+    * Java Home
+    * Workspace Directory
+
+## Build Verification
+
+Maven compile completed successfully with BUILD SUCCESS.
+
+## Run Instructions
+
+1. Open the project in IntelliJ IDEA.
+2. Open Main.java.
+3. Run the Main class.
+4. View the system information output in the console.
