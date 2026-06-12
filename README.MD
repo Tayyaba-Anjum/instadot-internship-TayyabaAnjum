@@ -40,3 +40,11 @@ Maven compile completed successfully with BUILD SUCCESS.
 2. Open Main.java.
 3. Run the Main class.
 4. View the system information output in the console.
+
+
+## Day 2 - Java Swing Login App
+- Built login UI using Java Swing
+- Added username/password fields
+- Implemented button click event handling
+- Added validation (admin/1234)
+- Created dashboard screen after successful login
