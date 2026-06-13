@@ -48,3 +48,23 @@ Maven compile completed successfully with BUILD SUCCESS.
 - Implemented button click event handling
 - Added validation (admin/1234)
 - Created dashboard screen after successful login
+
+## Day 3 - Employee Management System
+
+### Features
+- Created an Employee Management System using Java Swing.
+- Added employee details through a form.
+- Displayed employee records using JTable.
+- Implemented Add, Edit, Delete, and Search functionalities.
+- Used DefaultTableModel to manage table data.
+
+### Technologies Used
+- Java Swing
+- JTable
+- DefaultTableModel
+- Maven
+
+### How to Run
+1. Open the project in IntelliJ IDEA.
+2. Run `EmployeeManagementSystem.java`.
+3. Use the application to add, edit, delete, and search employee records.
