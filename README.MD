@@ -68,3 +68,25 @@ Maven compile completed successfully with BUILD SUCCESS.
 1. Open the project in IntelliJ IDEA.
 2. Run `EmployeeManagementSystem.java`.
 3. Use the application to add, edit, delete, and search employee records.
+
+## Day 4 - Student Attendance Management System
+
+### Features
+- Developed a Student Attendance Management System using Java Swing.
+- Added attendance records through a form.
+- Displayed records using JTable.
+- Implemented Add, Edit, Delete, and Search functionalities.
+- Added separate search field for student lookup.
+- Applied input validation for all fields.
+- Implemented try-catch exception handling for invalid input.
+
+### Technologies Used
+- Java Swing
+- JTable
+- DefaultTableModel
+- Maven
+
+### How to Run
+1. Open the project in IntelliJ IDEA.
+2. Run `StudentAttendanceSystem.java`.
+3. Use the application to manage attendance records.
