@@ -494,6 +494,15 @@ public class HospitalManagementSystem {
         JTextField invoiceIdField =
                 new JTextField();
 
+        invoiceIdField.setEditable(false);
+
+        InvoiceDAO invoiceDAO =
+                new InvoiceDAO();
+
+        invoiceIdField.setText(
+                invoiceDAO.getNextInvoiceId()
+        );
+
         invoiceIdField.setBounds(
                 180,
                 30,
@@ -724,16 +733,29 @@ public class HospitalManagementSystem {
                                 disease
                         );
 
-                patients.add(patient);
+                PatientDAO patientDAO =
+                        new PatientDAO();
 
-                patientModel.addRow(
-                        new Object[]{
-                                patient.getPatientId(),
-                                patient.getPatientName(),
-                                patient.getAge(),
-                                patient.getDisease()
-                        }
-                );
+                patientDAO.addPatient(patient);
+
+                patientModel.setRowCount(0);
+
+                for (Patient p : patientDAO.getAllPatients()) {
+
+                    patientModel.addRow(
+                            new Object[]{
+
+                                    p.getPatientId(),
+
+                                    p.getPatientName(),
+
+                                    p.getAge(),
+
+                                    p.getDisease()
+
+                            }
+                    );
+                }
 
                 patientIdField.setText("");
                 patientNameField.setText("");
@@ -788,30 +810,31 @@ public class HospitalManagementSystem {
             String searchId =
                     patientSearchField.getText().trim();
 
-            boolean found = false;
+            PatientDAO patientDAO =
+                    new PatientDAO();
 
-            for (int i = 0;
-                 i < patientModel.getRowCount();
-                 i++) {
+            Patient patient =
+                    patientDAO.searchPatient(searchId);
 
-                if (patientModel
-                        .getValueAt(i, 0)
-                        .toString()
-                        .equals(searchId)) {
+            if (patient != null) {
 
-                    patientTable
-                            .setRowSelectionInterval(
-                                    i,
-                                    i
-                            );
+                patientModel.setRowCount(0);
 
-                    found = true;
+                patientModel.addRow(
+                        new Object[]{
 
-                    break;
-                }
-            }
+                                patient.getPatientId(),
 
-            if (!found) {
+                                patient.getPatientName(),
+
+                                patient.getAge(),
+
+                                patient.getDisease()
+
+                        }
+                );
+
+            } else {
 
                 JOptionPane.showMessageDialog(
                         frame,
@@ -845,30 +868,40 @@ public class HospitalManagementSystem {
                 String disease =
                         diseaseField.getText().trim();
 
+                String patientId =
+                        patientIdField.getText().trim();
+
                 Patient patient =
-                        patients.get(row);
+                        new Patient(
+                                patientId,
+                                name,
+                                age,
+                                disease
+                        );
 
-                patient.setPatientName(name);
-                patient.setAge(age);
-                patient.setDisease(disease);
+                PatientDAO patientDAO =
+                        new PatientDAO();
 
-                patientModel.setValueAt(
-                        name,
-                        row,
-                        1
-                );
+                patientDAO.updatePatient(patient);
 
-                patientModel.setValueAt(
-                        age,
-                        row,
-                        2
-                );
+                patientModel.setRowCount(0);
 
-                patientModel.setValueAt(
-                        disease,
-                        row,
-                        3
-                );
+                for (Patient p : patientDAO.getAllPatients()) {
+
+                    patientModel.addRow(
+                            new Object[]{
+
+                                    p.getPatientId(),
+
+                                    p.getPatientName(),
+
+                                    p.getAge(),
+
+                                    p.getDisease()
+
+                            }
+                    );
+                }
 
                 JOptionPane.showMessageDialog(
                         frame,
@@ -899,9 +932,34 @@ public class HospitalManagementSystem {
                 return;
             }
 
-            patients.remove(row);
+            String patientId =
+                    patientModel
+                            .getValueAt(row, 0)
+                            .toString();
 
-            patientModel.removeRow(row);
+            PatientDAO patientDAO =
+                    new PatientDAO();
+
+            patientDAO.deletePatient(patientId);
+
+            patientModel.setRowCount(0);
+
+            for (Patient patient : patientDAO.getAllPatients()) {
+
+                patientModel.addRow(
+                        new Object[]{
+
+                                patient.getPatientId(),
+
+                                patient.getPatientName(),
+
+                                patient.getAge(),
+
+                                patient.getDisease()
+
+                        }
+                );
+            }
 
             patientIdField.setText("");
             patientNameField.setText("");
@@ -943,16 +1001,29 @@ public class HospitalManagementSystem {
                                 schedule
                         );
 
-                doctors.add(doctor);
+                DoctorDAO doctorDAO =
+                        new DoctorDAO();
 
-                doctorModel.addRow(
-                        new Object[]{
-                                doctor.getDoctorId(),
-                                doctor.getDoctorName(),
-                                doctor.getSpecialization(),
-                                doctor.getSchedule()
-                        }
-                );
+                doctorDAO.addDoctor(doctor);
+
+                doctorModel.setRowCount(0);
+
+                for (Doctor d : doctorDAO.getAllDoctors()) {
+
+                    doctorModel.addRow(
+                            new Object[]{
+
+                                    d.getDoctorId(),
+
+                                    d.getDoctorName(),
+
+                                    d.getSpecialization(),
+
+                                    d.getSchedule()
+
+                            }
+                    );
+                }
 
                 doctorIdField.setText("");
                 doctorNameField.setText("");
@@ -1016,38 +1087,40 @@ public class HospitalManagementSystem {
                     );
                 }
 
+                String doctorId =
+                        doctorIdField.getText().trim();
+
                 Doctor doctor =
-                        doctors.get(row);
+                        new Doctor(
+                                doctorId,
+                                doctorNameField.getText().trim(),
+                                specializationField.getText().trim(),
+                                scheduleField.getText().trim()
+                        );
 
-                doctor.setDoctorName(
-                        doctorNameField.getText()
-                );
+                DoctorDAO doctorDAO =
+                        new DoctorDAO();
 
-                doctor.setSpecialization(
-                        specializationField.getText()
-                );
+                doctorDAO.updateDoctor(doctor);
 
-                doctor.setSchedule(
-                        scheduleField.getText()
-                );
+                doctorModel.setRowCount(0);
 
-                doctorModel.setValueAt(
-                        doctorNameField.getText(),
-                        row,
-                        1
-                );
+                for (Doctor d : doctorDAO.getAllDoctors()) {
 
-                doctorModel.setValueAt(
-                        specializationField.getText(),
-                        row,
-                        2
-                );
+                    doctorModel.addRow(
+                            new Object[]{
 
-                doctorModel.setValueAt(
-                        scheduleField.getText(),
-                        row,
-                        3
-                );
+                                    d.getDoctorId(),
+
+                                    d.getDoctorName(),
+
+                                    d.getSpecialization(),
+
+                                    d.getSchedule()
+
+                            }
+                    );
+                }
 
                 JOptionPane.showMessageDialog(
                         frame,
@@ -1068,30 +1141,31 @@ public class HospitalManagementSystem {
             String doctorId =
                     doctorSearchField.getText().trim();
 
-            boolean found = false;
+            DoctorDAO doctorDAO =
+                    new DoctorDAO();
 
-            for (int i = 0;
-                 i < doctorModel.getRowCount();
-                 i++) {
+            Doctor doctor =
+                    doctorDAO.searchDoctor(doctorId);
 
-                if (doctorModel
-                        .getValueAt(i, 0)
-                        .toString()
-                        .equals(doctorId)) {
+            if (doctor != null) {
 
-                    doctorTable
-                            .setRowSelectionInterval(
-                                    i,
-                                    i
-                            );
+                doctorModel.setRowCount(0);
 
-                    found = true;
+                doctorModel.addRow(
+                        new Object[]{
 
-                    break;
-                }
-            }
+                                doctor.getDoctorId(),
 
-            if (!found) {
+                                doctor.getDoctorName(),
+
+                                doctor.getSpecialization(),
+
+                                doctor.getSchedule()
+
+                        }
+                );
+
+            } else {
 
                 JOptionPane.showMessageDialog(
                         frame,
@@ -1126,38 +1200,20 @@ public class HospitalManagementSystem {
                     );
                 }
 
-                boolean patientFound = false;
+                PatientDAO patientDAO =
+                        new PatientDAO();
 
-                for (Patient patient : patients) {
-
-                    if (patient.getPatientId()
-                            .equals(patientId)) {
-
-                        patientFound = true;
-                        break;
-                    }
-                }
-
-                if (!patientFound) {
+                if (patientDAO.searchPatient(patientId) == null) {
 
                     throw new Exception(
                             "Patient not found."
                     );
                 }
 
-                boolean doctorFound = false;
+                DoctorDAO doctorDAO =
+                        new DoctorDAO();
 
-                for (Doctor doctor : doctors) {
-
-                    if (doctor.getDoctorId()
-                            .equals(doctorId)) {
-
-                        doctorFound = true;
-                        break;
-                    }
-                }
-
-                if (!doctorFound) {
+                if (doctorDAO.searchDoctor(doctorId) == null) {
 
                     throw new Exception(
                             "Doctor not found."
@@ -1172,18 +1228,32 @@ public class HospitalManagementSystem {
                                 date
                         );
 
-                appointments.add(
+                AppointmentDAO appointmentDAO =
+                        new AppointmentDAO();
+
+                appointmentDAO.addAppointment(
                         appointment
                 );
 
-                appointmentModel.addRow(
-                        new Object[]{
-                                appointment.getAppointmentId(),
-                                appointment.getPatientId(),
-                                appointment.getDoctorId(),
-                                appointment.getAppointmentDate()
-                        }
-                );
+                appointmentModel.setRowCount(0);
+
+                for (Appointment a :
+                        appointmentDAO.getAllAppointments()) {
+
+                    appointmentModel.addRow(
+                            new Object[]{
+
+                                    a.getAppointmentId(),
+
+                                    a.getPatientId(),
+
+                                    a.getDoctorId(),
+
+                                    a.getAppointmentDate()
+
+                            }
+                    );
+                }
 
                 appointmentIdField.setText("");
                 appointmentPatientField.setText("");
@@ -1193,6 +1263,10 @@ public class HospitalManagementSystem {
                 JOptionPane.showMessageDialog(
                         frame,
                         "Appointment booked successfully."
+                );
+
+                NotificationService.sendNotification(
+                        patientId
                 );
 
             } catch (Exception ex) {
@@ -1252,9 +1326,35 @@ public class HospitalManagementSystem {
                     );
                 }
 
-                appointments.remove(row);
+                String appointmentId =
+                        appointmentModel
+                                .getValueAt(row, 0)
+                                .toString();
 
-                appointmentModel.removeRow(row);
+                AppointmentDAO appointmentDAO =
+                        new AppointmentDAO();
+
+                appointmentDAO.deleteAppointment(appointmentId);
+
+                appointmentModel.setRowCount(0);
+
+                for (Appointment appointment :
+                        appointmentDAO.getAllAppointments()) {
+
+                    appointmentModel.addRow(
+                            new Object[]{
+
+                                    appointment.getAppointmentId(),
+
+                                    appointment.getPatientId(),
+
+                                    appointment.getDoctorId(),
+
+                                    appointment.getAppointmentDate()
+
+                            }
+                    );
+                }
 
                 appointmentIdField.setText("");
                 appointmentPatientField.setText("");
@@ -1318,19 +1418,10 @@ public class HospitalManagementSystem {
                                 feeField.getText().trim()
                         );
 
-                boolean patientFound = false;
+                PatientDAO patientDAO =
+                        new PatientDAO();
 
-                for (Patient patient : patients) {
-
-                    if (patient.getPatientId()
-                            .equals(patientId)) {
-
-                        patientFound = true;
-                        break;
-                    }
-                }
-
-                if (!patientFound) {
+                if (patientDAO.searchPatient(patientId) == null) {
 
                     throw new Exception(
                             "Patient not found."
@@ -1344,19 +1435,32 @@ public class HospitalManagementSystem {
                                 fee
                         );
 
-                invoices.add(invoice);
+                invoiceDAO.addInvoice(invoice);
 
-                invoiceModel.addRow(
-                        new Object[]{
-                                invoice.getInvoiceId(),
-                                invoice.getPatientId(),
-                                invoice.getConsultationFee(),
-                                invoice.getTax(),
-                                invoice.getTotalAmount()
-                        }
+                invoiceModel.setRowCount(0);
+
+                for (Invoice inv : invoiceDAO.getAllInvoices()) {
+
+                    invoiceModel.addRow(
+                            new Object[]{
+
+                                    inv.getInvoiceId(),
+
+                                    inv.getPatientId(),
+
+                                    inv.getConsultationFee(),
+
+                                    inv.getTax(),
+
+                                    inv.getTotalAmount()
+
+                            }
+                    );
+                }
+
+                invoiceIdField.setText(
+                        invoiceDAO.getNextInvoiceId()
                 );
-
-                invoiceIdField.setText("");
                 invoicePatientField.setText("");
                 feeField.setText("");
 
@@ -1393,27 +1497,24 @@ public class HospitalManagementSystem {
                                 .getValueAt(row, 0)
                                 .toString();
 
-                for (Invoice invoice : invoices) {
+                Invoice invoice =
+                        invoiceDAO.searchInvoice(invoiceId);
 
-                    if (invoice.getInvoiceId()
-                            .equals(invoiceId)) {
+                if (invoice != null) {
 
-                        JOptionPane.showMessageDialog(
-                                frame,
-                                "Invoice ID: "
-                                        + invoice.getInvoiceId()
-                                        + "\nPatient ID: "
-                                        + invoice.getPatientId()
-                                        + "\nFee: ₹"
-                                        + invoice.getConsultationFee()
-                                        + "\nTax: ₹"
-                                        + invoice.getTax()
-                                        + "\nTotal Amount: ₹"
-                                        + invoice.getTotalAmount()
-                        );
-
-                        break;
-                    }
+                    JOptionPane.showMessageDialog(
+                            frame,
+                            "Invoice ID: "
+                                    + invoice.getInvoiceId()
+                                    + "\nPatient ID: "
+                                    + invoice.getPatientId()
+                                    + "\nFee: ₹"
+                                    + invoice.getConsultationFee()
+                                    + "\nTax: ₹"
+                                    + invoice.getTax()
+                                    + "\nTotal Amount: ₹"
+                                    + invoice.getTotalAmount()
+                    );
                 }
 
             } catch (Exception ex) {
@@ -1513,18 +1614,8 @@ public class HospitalManagementSystem {
                                 .getValueAt(row, 0)
                                 .toString();
 
-                Invoice selectedInvoice = null;
-
-                for (Invoice invoice : invoices) {
-
-                    if (invoice
-                            .getInvoiceId()
-                            .equals(invoiceId)) {
-
-                        selectedInvoice = invoice;
-                        break;
-                    }
-                }
+                Invoice selectedInvoice =
+                        invoiceDAO.searchInvoice(invoiceId);
 
                 if (selectedInvoice == null) {
 

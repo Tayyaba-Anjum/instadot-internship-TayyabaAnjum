@@ -6,5 +6,18 @@ public class DatabaseTest {
 
         DatabaseInitializer.initializeDatabase();
 
+        Patient patient =
+                new Patient(
+                        "P101",
+                        "Tayyaba",
+                        20,
+                        "Fever"
+                );
+
+        PatientDAO patientDAO =
+                new PatientDAO();
+
+        patientDAO.displayAllPatients();
+
     }
 }
